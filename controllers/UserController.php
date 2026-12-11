@@ -5,6 +5,7 @@ namespace app\controllers;
 use app\models\User;
 use app\models\UserSearch;
 use yii\web\Controller;
+use Yii;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
@@ -66,19 +67,23 @@ class UserController extends Controller
      */
     public function actionCreate()
     {
-        $model = new User();
+    $model = new User();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+    if ($model->load(Yii::$app->request->post())) {
+
+        $password = $model->password_hash;
+
+        $model->password_hash = Yii::$app->security
+            ->generatePasswordHash($password);
+
+        if ($model->save()) {
+            return $this->redirect(['view', 'id' => $model->id]);
         }
+    }
 
-        return $this->render('create', [
-            'model' => $model,
-        ]);
+    return $this->render('create', [
+        'model' => $model,
+    ]);
     }
 
     /**

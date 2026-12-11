@@ -3,46 +3,33 @@
 namespace app\models;
 
 use Yii;
+use yii\web\IdentityInterface;
 
-/**
- * This is the model class for table "user".
- *
- * @property int $id
- * @property string $email
- * @property string $password_hash
- * @property string $phone
- * @property int $role_id
- *
- * @property Rental[] $rentals
- * @property Role $role
- */
-class User extends \yii\db\ActiveRecord
+
+class User extends \yii\db\ActiveRecord implements IdentityInterface
 {
-    /**
-     * {@inheritdoc}
-     */
     public static function tableName()
     {
         return 'user';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function rules()
     {
         return [
-            [['email', 'password_hash', 'phone', 'role_id'], 'required'],
-            [['role_id'], 'integer'],
-            [['email', 'password_hash'], 'string', 'max' => 255],
+            [['email', 'password_hash'], 'required'],
+            [['email'], 'email'],
+            [['email'], 'unique'],
+            [['password_hash'], 'string', 'min' => 6, 'max' => 255],
             [['phone'], 'string', 'max' => 20],
-            [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
+            [['role_id'], 'integer'],
+            [['role_id'], 'exist',
+                'skipOnError' => true,
+                'targetClass' => Role::class,
+                'targetAttribute' => ['role_id' => 'id']
+            ],
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function attributeLabels()
     {
         return [
@@ -54,23 +41,47 @@ class User extends \yii\db\ActiveRecord
         ];
     }
 
-    /**
-     * Gets query for [[Rentals]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getRentals()
     {
-        return $this->hasMany(Rental::className(), ['user_id' => 'id']);
+        return $this->hasMany(Rental::class, ['user_id' => 'id']);
     }
 
-    /**
-     * Gets query for [[Role]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getRole()
     {
-        return $this->hasOne(Role::className(), ['id' => 'role_id']);
+        return $this->hasOne(Role::class, ['id' => 'role_id']);
+    }
+
+    public static function findIdentity($id)
+    {
+        return static::findOne($id);
+    }
+
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        return null;
+    }
+
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    public function getAuthKey()
+    {
+        return null;
+    }
+
+    public function validateAuthKey($authKey)
+    {
+        return false;
+    }
+
+    // Проверка пароля
+    public function validatePassword($password)
+    {
+        return Yii::$app->security->validatePassword(
+            $password,
+            $this->password_hash
+        );
     }
 }
