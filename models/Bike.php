@@ -11,7 +11,6 @@ use Yii;
  * @property string $name
  * @property int $type_id
  * @property int $status_id
- * @property string $image
  *
  * @property Rental[] $rentals
  * @property BikeStatus $status
@@ -33,11 +32,19 @@ class Bike extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'type_id', 'status_id', 'image'], 'required'],
             [['type_id', 'status_id'], 'integer'],
-            [['name', 'image'], 'string', 'max' => 255],
-            [['status_id'], 'exist', 'skipOnError' => true, 'targetClass' => BikeStatus::className(), 'targetAttribute' => ['status_id' => 'id']],
-            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => BikeType::className(), 'targetAttribute' => ['type_id' => 'id']],
+            [['name'], 'string', 'max' => 255],
+            [['name', 'type_id', 'status_id'], 'required'],
+            [['status_id'], 'exist',
+                'skipOnError' => true,
+                'targetClass' => BikeStatus::class,
+                'targetAttribute' => ['status_id' => 'id']
+            ],
+            [['type_id'], 'exist',
+                'skipOnError' => true,
+                'targetClass' => BikeType::class,
+                'targetAttribute' => ['type_id' => 'id']
+            ],
         ];
     }
 
@@ -47,11 +54,10 @@ class Bike extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
-            'type_id' => 'Type ID',
-            'status_id' => 'Status ID',
-            'image' => 'Image',
+            'id' => 'Номер',
+            'name' => 'Название велосипеда',
+            'type_id' => 'Тип велосипеда',
+            'status_id' => 'Статус велосипеда',
         ];
     }
 

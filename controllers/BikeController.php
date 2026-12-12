@@ -4,6 +4,9 @@ namespace app\controllers;
 
 use app\models\Bike;
 use app\models\BikeSearch;
+use app\models\BikeType;
+use app\models\BikeStatus;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -78,9 +81,10 @@ class BikeController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
     }
-
     /**
      * Updates an existing Bike model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -98,9 +102,10 @@ class BikeController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
     }
-
     /**
      * Deletes an existing Bike model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

@@ -1,41 +1,66 @@
+
 <?php
 
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-/* @var $this yii\web\View */
-/* @var $searchModel app\models\RentalSearch */
-/* @var $dataProvider yii\data\ActiveDataProvider */
-
-$this->title = 'Rentals';
+$this->title = 'Аренда электровелосипедов';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+
 <div class="rental-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Rental', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Добавить аренду', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
-
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
+            ['class' => 'yii\grid\SerialColumn', 'header' => '№'],
 
-            'id',
-            'user_id',
-            'bike_id',
-            'start_time',
-            'end_time',
-            //'status_id',
+            [
+                'attribute' => 'id',
+                'label' => 'Номер',
+            ],
+            [
+                'attribute' => 'user_id',
+                'label' => 'Пользователь',
+                'value' => function ($model) {
+                    return $model->user ? $model->user->email : 'Не указан';
+                },
+            ],
+            [
+                'attribute' => 'bike_id',
+                'label' => 'Электровелосипед',
+                'value' => function ($model) {
+                    return $model->bike ? $model->bike->name : 'Не указан';
+                },
+            ],
+            [
+                'attribute' => 'start_time',
+                'label' => 'Начало аренды',
+            ],
+            [
+                'attribute' => 'end_time',
+                'label' => 'Окончание аренды',
+            ],
+            [
+                'attribute' => 'status_id',
+                'label' => 'Статус аренды',
+                'value' => function ($model) {
+                    return $model->status ? $model->status->status : 'Не указан';
+                },
+            ],
 
-            ['class' => 'yii\grid\ActionColumn'],
+            [
+                'class' => 'yii\grid\ActionColumn',
+                'header' => 'Действия',
+            ],
         ],
     ]); ?>
-
 
 </div>

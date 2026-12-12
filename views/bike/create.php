@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\models\Bike */
 
-$this->title = 'Create Bike';
+$this->title = 'Добавить велосипед';
 $this->params['breadcrumbs'][] = ['label' => 'Bikes', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
@@ -15,6 +15,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
+        'types' => $types,
+        'statuses' => $statuses,
     ]) ?>
 
 </div>

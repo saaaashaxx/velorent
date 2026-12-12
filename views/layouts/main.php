@@ -1,4 +1,3 @@
-
 <?php
 
 use yii\helpers\Html;
@@ -50,7 +49,7 @@ NavBar::end();
 </div>
 <footer class="footer">
     <div class="container">
-        <p>EcoVelo — аренда электровелосипедов</p>
+        <p>EcoVelo - аренда электровелосипедов</p>
         <p>© <?= date('Y') ?> Все права защищены</p>
     </div>
 </footer>

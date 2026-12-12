@@ -1,15 +1,14 @@
+
 <?php
 
 use yii\helpers\Html;
 
-/* @var $this yii\web\View */
-/* @var $model app\models\BikeStatus */
-
-$this->title = 'Update Bike Status: ' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Bike Statuses', 'url' => ['index']];
+$this->title = 'Изменить статус велосипеда №' . $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Статусы велосипедов', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->params['breadcrumbs'][] = 'Изменить';
 ?>
+
 <div class="bike-status-update">
 
     <h1><?= Html::encode($this->title) ?></h1>

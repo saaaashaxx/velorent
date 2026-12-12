@@ -1,38 +1,47 @@
+
 <?php
 
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-/* @var $this yii\web\View */
-/* @var $searchModel app\models\BikeTypeSearch */
-/* @var $dataProvider yii\data\ActiveDataProvider */
-
-$this->title = 'Bike Types';
+$this->title = 'Типы велосипедов';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+
 <div class="bike-type-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Bike Type', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Добавить тип велосипеда', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
-
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
+            ['class' => 'yii\grid\SerialColumn', 'header' => '№'],
 
-            'id',
-            'type',
-            'description:ntext',
+            [
+                'attribute' => 'id',
+                'label' => 'Номер',
+            ],
+            [
+                'attribute' => 'type',
+                'label' => 'Тип велосипеда',
+            ],
+            [
+                'attribute' => 'description',
+                'label' => 'Описание',
+                'format' => 'ntext',
+            ],
 
-            ['class' => 'yii\grid\ActionColumn'],
+            [
+                'class' => 'yii\grid\ActionColumn',
+                'header' => 'Действия',
+            ],
         ],
     ]); ?>
 
-
 </div>
+

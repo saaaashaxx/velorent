@@ -2,14 +2,12 @@
 
 use yii\helpers\Html;
 
-/* @var $this yii\web\View */
-/* @var $model app\models\Role */
-
-$this->title = 'Update Role: ' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Roles', 'url' => ['index']];
+$this->title = 'Изменить роль №' . $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Роли пользователей', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->params['breadcrumbs'][] = 'Изменить';
 ?>
+
 <div class="role-update">
 
     <h1><?= Html::encode($this->title) ?></h1>

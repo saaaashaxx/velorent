@@ -33,7 +33,6 @@ $this->params['breadcrumbs'][] = $this->title;
             'name',
             'type_id',
             'status_id',
-            'image',
         ],
     ]) ?>
 

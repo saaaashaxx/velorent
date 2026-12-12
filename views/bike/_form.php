@@ -6,22 +6,30 @@ use yii\widgets\ActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\models\Bike */
 /* @var $form yii\widgets\ActiveForm */
+/* @var $types array */
+/* @var $statuses array */
 ?>
 
 <div class="bike-form">
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
+    <?= $form->field($model, 'name')->textInput(['maxlength' => true])->label('Название велосипеда') ?>
 
-    <?= $form->field($model, 'type_id')->textInput() ?>
+    <?= $form->field($model, 'type_id')->dropDownList(
+        $types,
+        ['prompt' => 'Выберите тип велосипеда']
+    )->label('Тип велосипеда') ?>
 
-    <?= $form->field($model, 'status_id')->textInput() ?>
+    <?= $form->field($model, 'status_id')->dropDownList(
+        $statuses,
+        ['prompt' => 'Выберите статус велосипеда']
+    )->label('Статус велосипеда') ?>
 
-    <?= $form->field($model, 'image')->textInput(['maxlength' => true]) ?>
+    
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Сохранить', ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

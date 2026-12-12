@@ -2,8 +2,13 @@
 
 namespace app\controllers;
 
+use Yii;
 use app\models\Rental;
 use app\models\RentalSearch;
+use app\models\User;
+use app\models\Bike;
+use app\models\RentalStatus;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -64,22 +69,24 @@ class RentalController extends Controller
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionCreate()
-    {
-        $model = new Rental();
+    
+public function actionCreate()
+{
+    $model = new Rental();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
-        }
-
-        return $this->render('create', [
-            'model' => $model,
-        ]);
+    if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
+        return $this->redirect(['view', 'id' => $model->id]);
     }
+
+    return $this->render('create', [
+        'model' => $model,
+        'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+        'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+        'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+    ]);
+}
+
 
     /**
      * Updates an existing Rental model.
@@ -90,15 +97,18 @@ class RentalController extends Controller
      */
     public function actionUpdate($id)
     {
-        $model = $this->findModel($id);
+    $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
-        }
+    if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        return $this->redirect(['view', 'id' => $model->id]);
+    }
 
-        return $this->render('update', [
-            'model' => $model,
-        ]);
+    return $this->render('update', [
+        'model' => $model,
+        'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+        'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+        'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+    ]);
     }
 
     /**
